@@ -1,0 +1,15 @@
+@import "tailwindcss";
+
+/* Tailwind v4: content detection is automatic, no config file needed */
+/* Design tokens applied via Tailwind utility classes throughout the app */
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  background-color: #09090b;
+  color: #ffffff;
+  -webkit-font-smoothing: antialiased;
+}
