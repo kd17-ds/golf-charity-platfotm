@@ -1,6 +1,5 @@
 import Charity from '../models/Charity.js';
 
-// GET /api/admin/charities — all charities, including inactive
 export const getAllCharities = async (_req, res) => {
   try {
     const charities = await Charity.find().sort({ isFeatured: -1, createdAt: -1 });
@@ -10,7 +9,6 @@ export const getAllCharities = async (_req, res) => {
   }
 };
 
-// POST /api/admin/charities
 export const createCharity = async (req, res) => {
   const { name, description, imageUrl, isFeatured, isActive } = req.body;
 
@@ -32,7 +30,6 @@ export const createCharity = async (req, res) => {
   }
 };
 
-// PUT /api/admin/charities/:id
 export const updateCharity = async (req, res) => {
   const allowed = ['name', 'description', 'imageUrl', 'isFeatured', 'isActive', 'totalContributed'];
   const update = {};
@@ -49,7 +46,6 @@ export const updateCharity = async (req, res) => {
   }
 };
 
-// DELETE /api/admin/charities/:id
 export const deleteCharity = async (req, res) => {
   try {
     const charity = await Charity.findByIdAndDelete(req.params.id);

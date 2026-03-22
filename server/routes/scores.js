@@ -4,7 +4,6 @@ import authMiddleware from '../middleware/authMiddleware.js';
 
 const router = Router();
 
-// All score routes require authentication
 router.use(authMiddleware);
 
 router.get('/', getScores);

@@ -18,7 +18,6 @@ function calcPrizeAmounts(winnerPreviews, activeCount) {
   });
 }
 
-// GET /api/draws  — public, published only
 export const getDraws = async (_req, res) => {
   try {
     const draws = await Draw.find({ status: 'published' }).sort({ year: -1, month: -1 });
@@ -28,7 +27,6 @@ export const getDraws = async (_req, res) => {
   }
 };
 
-// GET /api/draws/:id  — public
 export const getDraw = async (req, res) => {
   try {
     const draw = await Draw.findById(req.params.id);
@@ -41,7 +39,6 @@ export const getDraw = async (req, res) => {
   }
 };
 
-// GET /api/admin/draws  — admin, all statuses
 export const getAdminDraws = async (_req, res) => {
   try {
     const draws = await Draw.find().sort({ year: -1, month: -1 });
@@ -51,7 +48,6 @@ export const getAdminDraws = async (_req, res) => {
   }
 };
 
-// POST /api/admin/draws/simulate
 export const simulateDraw = async (req, res) => {
   try {
     const now = new Date();
@@ -70,7 +66,6 @@ export const simulateDraw = async (req, res) => {
   }
 };
 
-// POST /api/admin/draws/publish
 export const publishDraw = async (req, res) => {
   const { drawId } = req.body;
   if (!drawId) return res.status(400).json({ message: 'drawId is required' });
@@ -82,7 +77,6 @@ export const publishDraw = async (req, res) => {
       return res.status(400).json({ message: 'Only simulated draws can be published' });
     }
 
-    // Match against THIS draw's saved numbers — not newly generated ones
     const rawPreviews  = await matchUsers(draw.drawnNumbers);
     const activeCount  = await User.countDocuments({ subscriptionStatus: 'active' });
     const winnerPreviews = calcPrizeAmounts(rawPreviews, activeCount);

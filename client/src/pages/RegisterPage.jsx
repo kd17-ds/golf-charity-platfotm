@@ -55,14 +55,12 @@ export default function RegisterPage() {
   return (
     <div className="min-h-screen bg-gray-950 flex items-center justify-center px-4 py-16">
       <div className="w-full max-w-lg">
-        {/* Logo */}
         <div className="text-center mb-8">
           <Link to="/" className="text-2xl font-bold text-white">
             Golf<span className="text-emerald-400">Gives</span>
           </Link>
           <h1 className="mt-4 text-2xl font-semibold text-white">Create your account</h1>
           <p className="mt-1 text-gray-400 text-sm">Step {step} of 2</p>
-          {/* Step indicator */}
           <div className="flex items-center justify-center gap-2 mt-3">
             {[1, 2].map(s => (
               <div

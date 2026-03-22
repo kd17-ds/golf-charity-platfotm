@@ -26,7 +26,6 @@ export default function WinningsTab() {
         <p className="text-gray-400 text-sm">{winnings.length} win{winnings.length !== 1 ? 's' : ''} recorded</p>
       </div>
 
-      {/* Summary */}
       <Card className="flex items-center gap-4 bg-emerald-500/5 border-emerald-500/30">
         <div>
           <p className="text-xs text-gray-400 uppercase tracking-wide mb-1">Total Won</p>

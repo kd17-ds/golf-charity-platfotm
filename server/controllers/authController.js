@@ -11,7 +11,6 @@ const COOKIE_OPTIONS = {
 const signToken = (userId) =>
   jwt.sign({ id: userId }, process.env.JWT_SECRET, { expiresIn: '7d' });
 
-// POST /api/auth/register
 export const register = async (req, res) => {
   const { name, email, password, plan } = req.body;
 
@@ -27,7 +26,7 @@ export const register = async (req, res) => {
     const user = await User.create({
       name,
       email,
-      passwordHash: password, // pre-save hook hashes this
+      passwordHash: password,
       subscriptionPlan: plan,
       subscriptionStatus: 'inactive',
     });
@@ -52,7 +51,6 @@ export const register = async (req, res) => {
   }
 };
 
-// POST /api/auth/login
 export const login = async (req, res) => {
   const { email, password } = req.body;
 
@@ -88,13 +86,11 @@ export const login = async (req, res) => {
   }
 };
 
-// POST /api/auth/logout
 export const logout = (req, res) => {
   res.clearCookie('token', COOKIE_OPTIONS);
   return res.json({ message: 'Logged out' });
 };
 
-// GET /api/auth/me
 export const me = async (req, res) => {
   try {
     const user = await User.findById(req.user._id)

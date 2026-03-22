@@ -42,7 +42,6 @@ export default function CharityTab() {
         </div>
       )}
 
-      {/* Current charity */}
       {currentCharity ? (
         <Card className="flex flex-col sm:flex-row gap-4">
           {currentCharity.imageUrl && (

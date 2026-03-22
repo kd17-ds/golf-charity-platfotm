@@ -9,7 +9,7 @@ import ScoreModal from './ScoreModal';
 
 export default function ScoresTab() {
   const qc = useQueryClient();
-  const [modal, setModal]   = useState(null); // null | 'add' | score-object (edit)
+  const [modal, setModal]   = useState(null);
   const [deleting, setDeleting] = useState(null);
 
   const { data: scores = [], isLoading } = useQuery({ queryKey: ['scores'], queryFn: ScoresApi.getAll });

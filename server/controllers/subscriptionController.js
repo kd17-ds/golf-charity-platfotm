@@ -1,7 +1,6 @@
 import Stripe from "stripe";
 import User from "../models/User.js";
 
-// Lazy init — env vars aren't loaded yet at module evaluation time (ESM hoisting)
 const getStripe = () => new Stripe(process.env.STRIPE_SECRET_KEY);
 
 const PLANS = {
@@ -9,7 +8,6 @@ const PLANS = {
   yearly: { amount: 9900, name: "Yearly Plan", days: 365 },
 };
 
-// POST /api/subscriptions/create-checkout
 export const createCheckout = async (req, res) => {
   const { plan } = req.body;
 
@@ -51,7 +49,6 @@ export const createCheckout = async (req, res) => {
   }
 };
 
-// POST /api/subscriptions/webhook
 export const handleWebhook = async (req, res) => {
   const sig = req.headers["stripe-signature"];
 
@@ -91,7 +88,6 @@ export const handleWebhook = async (req, res) => {
   return res.json({ received: true });
 };
 
-// GET /api/subscriptions/status
 export const getStatus = async (req, res) => {
   const user = await User.findById(req.user._id).select(
     "subscriptionStatus subscriptionPlan subscriptionRenewalDate",

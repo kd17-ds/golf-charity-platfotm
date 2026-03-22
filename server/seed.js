@@ -47,18 +47,15 @@ const charities = [
 const seed = async () => {
   await connectDB();
 
-  // Clear existing data
   await User.deleteMany({});
   await Charity.deleteMany({});
   console.log('Cleared existing users and charities.');
 
-  // Create charities
   const createdCharities = await Charity.insertMany(charities);
   console.log(`Created ${createdCharities.length} charities.`);
 
   const featuredCharity = createdCharities.find(c => c.isFeatured);
 
-  // Create admin user
   const admin = new User({
     name: 'Admin',
     email: 'admin@golf.com',
@@ -71,7 +68,6 @@ const seed = async () => {
   await admin.save();
   console.log('Created admin: admin@golf.com / admin123');
 
-  // Create test user
   const testUser = new User({
     name: 'Test User',
     email: 'user@golf.com',

@@ -1,7 +1,6 @@
 import Charity from '../models/Charity.js';
 import User from '../models/User.js';
 
-// GET /api/charities
 export const getCharities = async (req, res) => {
   try {
     const charities = await Charity.find({ isActive: true }).sort({ isFeatured: -1 });
@@ -11,7 +10,6 @@ export const getCharities = async (req, res) => {
   }
 };
 
-// GET /api/charities/:id
 export const getCharity = async (req, res) => {
   try {
     const charity = await Charity.findById(req.params.id);
@@ -22,7 +20,6 @@ export const getCharity = async (req, res) => {
   }
 };
 
-// PUT /api/user/charity  (auth required)
 export const updateUserCharity = async (req, res) => {
   const { charityId, charityContributionPercent } = req.body;
 
@@ -30,7 +27,6 @@ export const updateUserCharity = async (req, res) => {
     return res.status(400).json({ message: 'charityId is required' });
   }
 
-  // Validate percent if provided
   if (charityContributionPercent !== undefined) {
     const pct = Number(charityContributionPercent);
     if (isNaN(pct) || pct < 10 || pct > 100) {

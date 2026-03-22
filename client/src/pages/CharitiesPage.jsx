@@ -21,7 +21,6 @@ export default function CharitiesPage() {
   return (
     <div className="min-h-screen bg-gray-950 px-4 py-16">
       <div className="max-w-6xl mx-auto">
-        {/* Header */}
         <div className="text-center mb-12">
           <h1 className="text-4xl font-bold text-white mb-3">Our Charities</h1>
           <p className="text-gray-400 max-w-md mx-auto">
@@ -29,7 +28,6 @@ export default function CharitiesPage() {
           </p>
         </div>
 
-        {/* Search */}
         <div className="max-w-sm mx-auto mb-10">
           <Input
             placeholder="Search charities…"
@@ -38,7 +36,6 @@ export default function CharitiesPage() {
           />
         </div>
 
-        {/* Content */}
         {isLoading ? (
           <div className="flex justify-center py-24">
             <Spinner size="lg" />

@@ -36,7 +36,6 @@ export default function OverviewTab() {
         <p className="text-gray-400 text-sm">Welcome back, {user?.name}.</p>
       </div>
 
-      {/* Stats */}
       <div className="grid grid-cols-2 lg:grid-cols-4 gap-4">
         <Card className="flex flex-col gap-1">
           <p className="text-xs text-gray-500 uppercase tracking-wide font-medium">Subscription</p>
@@ -50,7 +49,6 @@ export default function OverviewTab() {
         <StatCard label="Total Won"      value={`£${totalWon.toFixed(2)}`} sub={`${winnings.length} win${winnings.length !== 1 ? 's' : ''}`} />
       </div>
 
-      {/* Recent scores preview */}
       <div>
         <h2 className="text-base font-semibold text-white mb-3">Recent Scores</h2>
         {scores.length === 0 ? (

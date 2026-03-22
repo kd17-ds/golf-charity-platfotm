@@ -1,6 +1,5 @@
 import Winner from '../models/Winner.js';
 
-// GET /api/admin/winners
 export const getWinners = async (_req, res) => {
   try {
     const winners = await Winner.find()
@@ -13,7 +12,6 @@ export const getWinners = async (_req, res) => {
   }
 };
 
-// PUT /api/admin/winners/:id/verify
 export const verifyWinner = async (req, res) => {
   const { verificationStatus } = req.body;
 
@@ -35,7 +33,6 @@ export const verifyWinner = async (req, res) => {
   }
 };
 
-// PUT /api/admin/winners/:id/payout
 export const payoutWinner = async (req, res) => {
   try {
     const winner = await Winner.findByIdAndUpdate(

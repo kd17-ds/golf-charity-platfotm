@@ -4,7 +4,6 @@ import Charity from '../models/Charity.js';
 import Winner from '../models/Winner.js';
 import Draw from '../models/Draw.js';
 
-// GET /api/admin/users
 export const getUsers = async (_req, res) => {
   try {
     const users = await User.find().select('-passwordHash').sort({ createdAt: -1 });
@@ -14,7 +13,6 @@ export const getUsers = async (_req, res) => {
   }
 };
 
-// DELETE /api/admin/users/:id
 export const deleteUser = async (req, res) => {
   try {
     const user = await User.findById(req.params.id);
@@ -29,7 +27,6 @@ export const deleteUser = async (req, res) => {
   }
 };
 
-// PUT /api/admin/users/:id
 export const updateUser = async (req, res) => {
   const { name, email, subscriptionStatus, role } = req.body;
   const allowed = {};
@@ -49,7 +46,6 @@ export const updateUser = async (req, res) => {
   }
 };
 
-// GET /api/admin/analytics
 export const getAnalytics = async (_req, res) => {
   try {
     const [totalUsers, activeSubscribers, totalDraws, totalWinners, charities] =

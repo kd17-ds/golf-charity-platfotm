@@ -2,7 +2,6 @@ import Score from '../models/Score.js';
 
 const MAX_SCORES = 5;
 
-// GET /api/scores
 export const getScores = async (req, res) => {
   try {
     const scores = await Score.find({ userId: req.user._id }).sort({ date: -1 });
@@ -12,7 +11,6 @@ export const getScores = async (req, res) => {
   }
 };
 
-// POST /api/scores
 export const addScore = async (req, res) => {
   const { value, date } = req.body;
 
@@ -28,7 +26,6 @@ export const addScore = async (req, res) => {
   try {
     const count = await Score.countDocuments({ userId: req.user._id });
 
-    // Rolling 5 — delete oldest if already at limit
     if (count >= MAX_SCORES) {
       const oldest = await Score.findOne({ userId: req.user._id }).sort({ date: 1 });
       if (oldest) await Score.findByIdAndDelete(oldest._id);
@@ -47,7 +44,6 @@ export const addScore = async (req, res) => {
   }
 };
 
-// PUT /api/scores/:id
 export const updateScore = async (req, res) => {
   const { value, date } = req.body;
 
@@ -65,7 +61,6 @@ export const updateScore = async (req, res) => {
       return res.status(404).json({ message: 'Score not found' });
     }
 
-    // Security: ensure score belongs to the requesting user
     if (score.userId.toString() !== req.user._id.toString()) {
       return res.status(403).json({ message: 'Not authorised to edit this score' });
     }
@@ -80,7 +75,6 @@ export const updateScore = async (req, res) => {
   }
 };
 
-// DELETE /api/scores/:id
 export const deleteScore = async (req, res) => {
   try {
     const score = await Score.findById(req.params.id);
@@ -89,7 +83,6 @@ export const deleteScore = async (req, res) => {
       return res.status(404).json({ message: 'Score not found' });
     }
 
-    // Security: ensure score belongs to the requesting user
     if (score.userId.toString() !== req.user._id.toString()) {
       return res.status(403).json({ message: 'Not authorised to delete this score' });
     }

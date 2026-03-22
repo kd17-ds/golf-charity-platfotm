@@ -53,12 +53,10 @@ export default function CharityDetailPage() {
   return (
     <div className="min-h-screen bg-gray-950 px-4 py-12">
       <div className="max-w-3xl mx-auto">
-        {/* Back */}
         <Link to="/charities" className="inline-flex items-center gap-1 text-sm text-gray-400 hover:text-white transition-colors mb-8">
           ← All Charities
         </Link>
 
-        {/* Hero image */}
         {charity.imageUrl && (
           <img
             src={charity.imageUrl}
@@ -67,11 +65,9 @@ export default function CharityDetailPage() {
           />
         )}
 
-        {/* Content */}
         <h1 className="text-3xl sm:text-4xl font-bold text-white mb-4">{charity.name}</h1>
         <p className="text-gray-400 leading-relaxed mb-8">{charity.description}</p>
 
-        {/* Stat */}
         <div className="inline-flex items-center gap-2 bg-emerald-500/10 border border-emerald-500/30 rounded-xl px-5 py-3 mb-8">
           <span className="text-emerald-400 font-bold text-xl">
             £{(charity.totalContributed ?? 0).toLocaleString()}
@@ -79,7 +75,6 @@ export default function CharityDetailPage() {
           <span className="text-gray-400 text-sm">total contributed</span>
         </div>
 
-        {/* CTA */}
         {supported ? (
           <div className="flex items-center gap-2 bg-emerald-500/10 border border-emerald-500/30 rounded-xl px-5 py-3 text-emerald-400 text-sm font-medium">
             ✓ You're now supporting this charity

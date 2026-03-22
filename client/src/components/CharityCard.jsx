@@ -7,7 +7,6 @@ export default function CharityCard({ charity }) {
     <div className="group bg-gray-900 border border-gray-800 rounded-xl overflow-hidden
                     hover:border-emerald-500/50 hover:scale-[1.02]
                     transition-all duration-200 flex flex-col">
-      {/* Image */}
       <div className="relative h-44 bg-gray-800 overflow-hidden">
         {charity.imageUrl ? (
           <img
@@ -25,7 +24,6 @@ export default function CharityCard({ charity }) {
         )}
       </div>
 
-      {/* Body */}
       <div className="p-5 flex flex-col gap-3 flex-1">
         <h3 className="text-white font-semibold text-base">{charity.name}</h3>
         <p className="text-gray-400 text-sm leading-relaxed line-clamp-2 flex-1">

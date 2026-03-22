@@ -17,7 +17,6 @@ export default function DrawsTab() {
   const { data: draws    = [], isLoading: ld } = useQuery({ queryKey: ['draws'],    queryFn: DrawsApi.getAll });
   const { data: winnings = [], isLoading: lw } = useQuery({ queryKey: ['winnings'], queryFn: UserApi.getWinnings });
 
-  // Map drawId → winner for quick lookup
   const winMap = Object.fromEntries(winnings.map(w => [w.drawId?._id ?? w.drawId, w]));
 
   if (ld || lw) return <div className="flex justify-center py-16"><Spinner size="lg" /></div>;
@@ -44,7 +43,6 @@ export default function DrawsTab() {
                   {matchBadge(winner?.matchType)}
                 </div>
 
-                {/* Drawn numbers */}
                 <div>
                   <p className="text-xs text-gray-500 mb-2 uppercase tracking-wide">Drawn Numbers</p>
                   <div className="flex flex-wrap gap-2">

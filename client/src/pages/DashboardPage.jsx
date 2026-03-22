@@ -37,7 +37,6 @@ export default function DashboardPage() {
 
   return (
     <div className="min-h-screen bg-gray-950">
-      {/* Subscription inactive banner */}
       {user?.subscriptionStatus === 'inactive' && (
         <div className="bg-yellow-500/10 border-b border-yellow-500/30 px-4 py-3 flex items-center justify-between">
           <p className="text-yellow-400 text-sm">Your subscription is inactive. Subscribe to enter draws.</p>
@@ -47,7 +46,6 @@ export default function DashboardPage() {
         </div>
       )}
 
-      {/* Success banner */}
       {showSuccess && (
         <div className="bg-emerald-500/10 border-b border-emerald-500/30 px-4 py-3 flex items-center justify-between">
           <p className="text-emerald-400 text-sm font-medium">🎉 Subscription activated! Welcome to GolfGives.</p>
@@ -56,7 +54,6 @@ export default function DashboardPage() {
       )}
 
       <div className="max-w-7xl mx-auto px-4 py-8 flex gap-8">
-        {/* Sidebar — desktop */}
         <aside className="hidden lg:flex flex-col gap-1 w-52 shrink-0">
           <p className="text-xs font-semibold text-gray-500 uppercase tracking-widest px-3 mb-2">Dashboard</p>
           {TABS.map(tab => (
@@ -75,13 +72,11 @@ export default function DashboardPage() {
           ))}
         </aside>
 
-        {/* Main content */}
         <main className="flex-1 min-w-0 pb-24 lg:pb-0">
           <ActiveComponent />
         </main>
       </div>
 
-      {/* Bottom tab bar — mobile */}
       <nav className="lg:hidden fixed bottom-0 inset-x-0 bg-gray-900 border-t border-gray-800 flex z-30">
         {TABS.map(tab => (
           <button

@@ -13,7 +13,6 @@ function countMatches(scoreValues, drawnNumbers) {
   return scoreValues.filter(v => drawnNumbers.includes(v)).length;
 }
 
-// Match active users against a known set of drawn numbers (used at publish time)
 export async function matchUsers(drawnNumbers) {
   const activeUsers = await User.find({ subscriptionStatus: 'active' }).select('_id');
   const userIds = activeUsers.map(u => u._id);
@@ -45,7 +44,6 @@ export async function matchUsers(drawnNumbers) {
   return winnerPreviews;
 }
 
-// Generate new numbers + run matching (used at simulate time)
 export async function runDraw() {
   const drawnNumbers = generateNumbers();
   const winnerPreviews = await matchUsers(drawnNumbers);
